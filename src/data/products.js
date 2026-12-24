@@ -48,7 +48,7 @@ export const products = [
   },
   {
     slug: 'cold-iris', type: 'fragrance', name: 'Cold Iris', family: 'powdery',
-    liquid: '#C8C3D4', shape: 'round',
+    liquid: '#C8C3D4', shape: 'drop',
     sizes: [{ ml: 50, price: 138 }, { ml: 100, price: 190 }],
     line: { en: 'Iris root, cool and earthy, finished in soft suede.', es: 'Raíz de iris, fresca y terrosa, con un final de ante suave.' },
     notes: { top: ['carrotSeed', 'pinkPepper'], heart: ['iris', 'violetLeaf'], base: ['suedeMusk', 'sandalwood'] },
@@ -62,7 +62,7 @@ export const products = [
   },
   {
     slug: 'cardamom-milk', type: 'fragrance', name: 'Cardamom Milk', family: 'warm',
-    liquid: '#E3CFAE', shape: 'square',
+    liquid: '#E3CFAE', shape: 'disc',
     sizes: [{ ml: 50, price: 118 }, { ml: 100, price: 165 }],
     line: { en: 'Spiced rice pudding, without the sugar overload.', es: 'Arroz con leche especiado, sin exceso de azúcar.' },
     notes: { top: ['cardamom', 'ginger'], heart: ['rice', 'tonka'], base: ['sandalwood', 'benzoin'] },
@@ -76,7 +76,7 @@ export const products = [
   },
   {
     slug: 'wet-cedar', type: 'fragrance', name: 'Wet Cedar', family: 'woody',
-    liquid: '#93A88D', shape: 'tall',
+    liquid: '#93A88D', shape: 'shoulder',
     sizes: [{ ml: 50, price: 112 }, { ml: 100, price: 158 }],
     line: { en: 'A cedar forest after rain, with grapefruit to wake it up.', es: 'Un bosque de cedros después de la lluvia, con pomelo para despertarlo.' },
     notes: { top: ['grapefruit', 'juniper'], heart: ['cedar', 'cypress'], base: ['oakmoss', 'ambrette'] },
@@ -93,8 +93,8 @@ export const products = [
     sizes: [{ ml: 150, price: 26 }],
     line: { en: 'A low-foam gel that cleans without leaving skin tight.', es: 'Un gel de poca espuma que limpia sin dejar la piel tirante.' },
     key: [
-      { name: { en: 'Glycerin', es: 'Glicerina' }, amount: '', does: { en: 'Holds water in the skin while you wash.', es: 'Retiene agua en la piel mientras te lavas.' } },
-      { name: { en: 'Panthenol', es: 'Pantenol' }, amount: '1%', does: { en: 'Calms and softens after cleansing.', es: 'Calma y suaviza después de la limpieza.' } },
+      { art: 'glycerin', name: { en: 'Glycerin', es: 'Glicerina' }, amount: '', does: { en: 'Holds water in the skin while you wash.', es: 'Retiene agua en la piel mientras te lavas.' } },
+      { art: 'panthenol', name: { en: 'Panthenol', es: 'Pantenol' }, amount: '1%', does: { en: 'Calms and softens after cleansing.', es: 'Calma y suaviza después de la limpieza.' } },
     ],
     use: { en: ['Wet your face with lukewarm water.', 'Massage a small amount in for 30 seconds.', 'Rinse and pat dry.'], es: ['Moja la cara con agua tibia.', 'Masajea una pequeña cantidad durante 30 segundos.', 'Aclara y seca con toques suaves.'] },
     suits: { en: 'All skin types, including sensitive.', es: 'Todo tipo de piel, incluida la sensible.' },
@@ -106,8 +106,8 @@ export const products = [
     sizes: [{ ml: 30, price: 34 }],
     line: { en: 'A light water serum for uneven tone and oily patches.', es: 'Un sérum acuoso y ligero para el tono irregular y las zonas grasas.' },
     key: [
-      { name: { en: 'Niacinamide', es: 'Niacinamida' }, amount: '5%', does: { en: 'Evens tone and helps with oil.', es: 'Unifica el tono y ayuda con el exceso de grasa.' } },
-      { name: { en: 'Zinc PCA', es: 'Zinc PCA' }, amount: '1%', does: { en: 'Keeps shine down through the day.', es: 'Reduce los brillos durante el día.' } },
+      { art: 'niacinamide', name: { en: 'Niacinamide', es: 'Niacinamida' }, amount: '5%', does: { en: 'Evens tone and helps with oil.', es: 'Unifica el tono y ayuda con el exceso de grasa.' } },
+      { art: 'zincPca', name: { en: 'Zinc PCA', es: 'Zinc PCA' }, amount: '1%', does: { en: 'Keeps shine down through the day.', es: 'Reduce los brillos durante el día.' } },
     ],
     use: { en: ['After cleansing, put 3 drops on your fingertips.', 'Press into the face and neck.', 'Follow with a moisturiser.'], es: ['Después de limpiar, pon 3 gotas en las yemas de los dedos.', 'Presiona sobre la cara y el cuello.', 'Aplica después una crema hidratante.'] },
     suits: { en: 'Oily, combination and uneven skin.', es: 'Piel grasa, mixta e irregular.' },
@@ -119,8 +119,8 @@ export const products = [
     sizes: [{ ml: 50, price: 42 }],
     line: { en: 'A rich cream for dry or stripped skin.', es: 'Una crema rica para piel seca o castigada.' },
     key: [
-      { name: { en: 'Squalane', es: 'Escualano' }, amount: '5%', does: { en: 'Replaces lost oils without feeling greasy.', es: 'Repone los aceites perdidos sin sensación grasa.' } },
-      { name: { en: 'Ceramides', es: 'Ceramidas' }, amount: '1%', does: { en: 'Help rebuild the skin barrier.', es: 'Ayudan a reconstruir la barrera cutánea.' } },
+      { art: 'squalane', name: { en: 'Squalane', es: 'Escualano' }, amount: '5%', does: { en: 'Replaces lost oils without feeling greasy.', es: 'Repone los aceites perdidos sin sensación grasa.' } },
+      { art: 'ceramide', name: { en: 'Ceramides', es: 'Ceramidas' }, amount: '1%', does: { en: 'Help rebuild the skin barrier.', es: 'Ayudan a reconstruir la barrera cutánea.' } },
     ],
     use: { en: ['Warm a pea-sized amount between your fingers.', 'Smooth over the face as the last step at night.'], es: ['Calienta una cantidad del tamaño de un guisante entre los dedos.', 'Extiende sobre la cara como último paso por la noche.'] },
     suits: { en: 'Dry, tight or over-exfoliated skin.', es: 'Piel seca, tirante o sobreexfoliada.' },
@@ -132,8 +132,8 @@ export const products = [
     sizes: [{ ml: 30, price: 48 }],
     line: { en: 'A stable vitamin C for dull skin, in an amber bottle.', es: 'Una vitamina C estable para la piel apagada, en frasco ámbar.' },
     key: [
-      { name: { en: 'Ethyl ascorbic acid', es: 'Ácido etil ascórbico' }, amount: '10%', does: { en: 'Brightens and fades dark marks over weeks.', es: 'Ilumina y atenúa las manchas con las semanas.' } },
-      { name: { en: 'Vitamin E', es: 'Vitamina E' }, amount: '0.5%', does: { en: 'Helps the vitamin C stay stable.', es: 'Ayuda a que la vitamina C se mantenga estable.' } },
+      { art: 'ethylAscorbic', name: { en: 'Ethyl ascorbic acid', es: 'Ácido etil ascórbico' }, amount: '10%', does: { en: 'Brightens and fades dark marks over weeks.', es: 'Ilumina y atenúa las manchas con las semanas.' } },
+      { art: 'tocopherol', name: { en: 'Vitamin E', es: 'Vitamina E' }, amount: '0.5%', does: { en: 'Helps the vitamin C stay stable.', es: 'Ayuda a que la vitamina C se mantenga estable.' } },
     ],
     use: { en: ['Use in the morning after cleansing.', 'Apply 4 drops to the face.', 'Finish with sunscreen.'], es: ['Úsalo por la mañana después de limpiar.', 'Aplica 4 gotas en la cara.', 'Termina con protector solar.'] },
     suits: { en: 'Dull skin and dark marks.', es: 'Piel apagada y manchas.' },
@@ -141,12 +141,12 @@ export const products = [
     pairs: ['mineral-sunscreen', 'niacinamide-serum'],
   },
   {
-    slug: 'lactic-acid-toner', type: 'skincare', name: 'Lactic Acid Toner', liquid: '#DCE5E8', shape: 'tall',
+    slug: 'lactic-acid-toner', type: 'skincare', name: 'Lactic Acid Toner', liquid: '#DCE5E8', shape: 'bottle',
     sizes: [{ ml: 120, price: 30 }],
     line: { en: 'A gentle acid toner for smoother texture.', es: 'Un tónico ácido suave para una textura más lisa.' },
     key: [
-      { name: { en: 'Lactic acid', es: 'Ácido láctico' }, amount: '5%', does: { en: 'Loosens dead skin for a smoother surface.', es: 'Desprende las células muertas para una superficie más lisa.' } },
-      { name: { en: 'pH', es: 'pH' }, amount: '3.8', does: { en: 'Low enough to work, gentle enough for most skin.', es: 'Lo bastante bajo para funcionar y suave para la mayoría de pieles.' } },
+      { art: 'lactic', name: { en: 'Lactic acid', es: 'Ácido láctico' }, amount: '5%', does: { en: 'Loosens dead skin for a smoother surface.', es: 'Desprende las células muertas para una superficie más lisa.' } },
+      { art: 'ph', name: { en: 'pH', es: 'pH' }, amount: '3.8', does: { en: 'Low enough to work, gentle enough for most skin.', es: 'Lo bastante bajo para funcionar y suave para la mayoría de pieles.' } },
     ],
     use: { en: ['Use at night, three times a week to start.', 'Sweep over clean skin with a cotton pad.', 'Wear sunscreen the next day.'], es: ['Úsalo por la noche, tres veces por semana al principio.', 'Pásalo por la piel limpia con un disco de algodón.', 'Usa protector solar al día siguiente.'] },
     suits: { en: 'Rough or congested skin. Not for broken skin.', es: 'Piel áspera o congestionada. No apto para piel dañada.' },
@@ -158,7 +158,7 @@ export const products = [
     sizes: [{ ml: 50, price: 38 }],
     line: { en: 'A zinc sunscreen that rubs in clear on most skin tones.', es: 'Un protector de zinc que se absorbe sin dejar rastro en la mayoría de tonos de piel.' },
     key: [
-      { name: { en: 'Zinc oxide', es: 'Óxido de zinc' }, amount: '18%', does: { en: 'Blocks UVA and UVB without chemical filters.', es: 'Bloquea UVA y UVB sin filtros químicos.' } },
+      { art: 'zincOxide', name: { en: 'Zinc oxide', es: 'Óxido de zinc' }, amount: '18%', does: { en: 'Blocks UVA and UVB without chemical filters.', es: 'Bloquea UVA y UVB sin filtros químicos.' } },
     ],
     use: { en: ['Apply as the last step in the morning.', 'Use two finger-lengths for the face and neck.', 'Reapply every two hours in the sun.'], es: ['Aplícalo como último paso por la mañana.', 'Usa dos dedos de producto para la cara y el cuello.', 'Vuelve a aplicarlo cada dos horas al sol.'] },
     suits: { en: 'All skin types.', es: 'Todo tipo de piel.' },

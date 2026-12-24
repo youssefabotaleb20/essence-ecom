@@ -60,3 +60,14 @@ Drawn SVG bottles, droppers, jars and tubes in each product's liquid colour (`sr
 
 ## Avoid
 Cream + gold "luxury perfume" look, all-caps eyebrows, numbered markers, fade-up on every section, identical rounded cards with shadows.
+
+## Polish, 2026-12-24
+Kept: the idea, palette, type, pour hero and light-to-dark scroll. Changed:
+- **Accord scroll:** the bottle opens, two raw materials per stage drift in and are pulled into its neck, and the level rises. The blurred vapour is gone. The progress line became one segment per stage with its time.
+- **Shop by note:** 31 drawings in six groups, all visible at once, instead of words and chips.
+- **Products:** redrawn as thick glass with one silhouette and cap material per fragrance. Labels print the notes, or the percentage as the loudest thing on skincare.
+- **Shop:** bottles stand on one shelf per row instead of cards; hovering brings out the ingredients.
+- **Product page:** the six notes sit around the bottle, the bottle grows with the size picked, and a curve shows how long each stage lasts.
+- **House page:** 400 bottles counted out, percentages as bars, and a bottle that opens and refills.
+- **Footer:** the wordmark fills with liquid.
+- **Skincare:** each key ingredient's molecule draws itself.

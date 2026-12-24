@@ -12,8 +12,8 @@ export default function HouseBand() {
   return (
     <section ref={ref} aria-labelledby="house-title" data-tone="deep" className="grain on-deep gutter bg-deep py-28 text-deep-ink md:py-44">
       <div className="mx-auto grid max-w-[1100px] gap-10">
-        <h2 id="house-title" className="ui text-sm text-deep-accent">{t('home.houseTitle')}</h2>
-        <p className="font-serif text-[30px] leading-[1.25] md:text-[52px] md:leading-[1.18]">
+        <h2 id="house-title" className="sr-only">{t('home.houseTitle')}</h2>
+        <p className="font-serif text-[30px] leading-[1.25] md:text-[60px] md:leading-[1.14]">
           <span className="sr-only">{t('home.houseLine')}</span>
           <span aria-hidden="true">
             {words.map((w, i) => <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>{w}</Word>)}

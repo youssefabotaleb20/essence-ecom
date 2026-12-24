@@ -6,6 +6,8 @@ import { useLang } from '../lib/useLang';
 import { ease } from '../lib/motion';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import ProductArt from '../components/ProductArt';
+import ProductNotes from '../components/ProductNotes';
+import NoteArt from '../components/NoteArt';
 import SplitWord from '../components/SplitWord';
 import { FilterTabs } from '../components/IndexList';
 import { CloseIcon } from '../components/Icons';
@@ -36,8 +38,9 @@ export default function Shop() {
                 <motion.button
                   type="button" onClick={() => set({ note: null })}
                   initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}
-                  className="ui inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm text-surface"
+                  className="ui inline-flex items-center gap-2 rounded-full bg-accent py-1.5 pl-2 pr-4 text-sm text-surface"
                 >
+                  <NoteArt note={note} className="h-8 w-8 rounded-full bg-surface p-1" />
                   {t('filter.noteActive', { note: pick(NOTES[note]) })}<CloseIcon width={16} height={16} />
                 </motion.button>
               )}
@@ -53,7 +56,7 @@ export default function Shop() {
           </div>
         ) : (
           <LayoutGroup>
-            <motion.ul layout className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-8 md:gap-y-16 lg:grid-cols-4">
+            <motion.ul layout className="-mx-2 grid grid-cols-2 gap-y-10 md:grid-cols-3 md:gap-y-16 lg:grid-cols-4">
               <AnimatePresence mode="popLayout">
                 {list.map((p, i) => (
                   <motion.li
@@ -61,14 +64,15 @@ export default function Shop() {
                     initial={{ opacity: 0, y: 40, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, scale: 0.9 }}
                     transition={{ duration: 0.6, ease, delay: 0.2 + i * 0.04 }}
                   >
-                    <Link to={`/p/${p.slug}`} className="group grid gap-4">
-                      <div className="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-md bg-surface">
-                        <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0 transition-[height] duration-700 [transition-timing-function:var(--ease-scent)] group-hover:h-full" style={{ backgroundColor: `${p.liquid}55` }} />
-                        <div className="relative h-[78%] transition-transform duration-700 [transition-timing-function:var(--ease-scent)] group-hover:-translate-y-3 group-hover:rotate-[-3deg] group-hover:scale-[1.04]">
-                          <ProductArt product={p} className="h-full w-auto" />
+                    <Link to={`/p/${p.slug}`} className="group grid">
+                      {/* bottles stand on one glass shelf that runs through the whole row */}
+                      <div className="shelf relative flex justify-center pt-8 md:pt-10">
+                        <div className="relative -mb-[5%] h-[46vw] md:h-[290px]">
+                          <ProductNotes product={p} />
+                          <ProductArt product={p} wave="hover" className="relative h-full w-auto" />
                         </div>
                       </div>
-                      <div className="grid gap-1">
+                      <div className="grid content-start gap-1 px-2 pt-6 md:px-4">
                         <div className="flex items-baseline justify-between gap-3">
                           <span className="narrow font-sans text-[22px] leading-tight tracking-[-0.01em] md:text-[28px]">{p.name}</span>
                           <span className="ui tabular text-sm">{price(priceFrom(p))}</span>

@@ -40,8 +40,8 @@
 }
 
 @layer base {
-  html { background: var(--color-bg); color: var(--color-ink); -webkit-tap-highlight-color: transparent; }
-  body { font-family: var(--font-serif); font-size: var(--text-base); line-height: 1.58; min-height: 100dvh; overflow-x: hidden; }
+  html { position: relative; background: var(--color-bg); color: var(--color-ink); -webkit-tap-highlight-color: transparent; }
+  body { font-family: var(--font-serif); font-size: var(--text-base); line-height: 1.58; min-height: 100dvh; overflow-x: clip; }
   h1, h2, h3, h4 { font-family: var(--font-sans); font-weight: 450; text-wrap: balance; }
   button, input, select, textarea { font: inherit; color: inherit; }
   ::selection { background: var(--color-deep-accent); color: var(--color-deep); }
@@ -76,11 +76,39 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.marquee { animation: marquee var(--marquee-duration, 40s) linear infinite; }
-.marquee.reverse { animation-direction: reverse; }
-.marquee-wrap:hover .marquee, .marquee-wrap:focus-within .marquee { animation-play-state: paused; }
+/* the liquid line inside a bottle: one wavelength is 100 units, so the loop is seamless */
+@keyframes liquid { to { transform: translateX(100px); } }
+.liquid-wave { animation: liquid 3.2s linear infinite; }
+.liquid-wave-hover { animation-play-state: paused; }
+.group:hover .liquid-wave-hover, .group:focus-visible .liquid-wave-hover { animation-play-state: running; }
+
+/* text that fills with liquid: a wave strip on top of a solid block, positioned by LiquidWord */
+.fill-mask {
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20Q50 0 100 20T200 20T300 20T400 20V41H0Z'/%3E%3C/svg%3E");
+  -webkit-mask-image: var(--wave), linear-gradient(#000 0 0); mask-image: var(--wave), linear-gradient(#000 0 0);
+  -webkit-mask-repeat: repeat-x, no-repeat; mask-repeat: repeat-x, no-repeat;
+  -webkit-mask-size: 400px 40px, 100% 200%; mask-size: 400px 40px, 100% 200%;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+
+/* ingredients behind a bottle (ProductNotes) */
+.notes-behind > span, .notes-out > span { transition: transform .7s var(--ease-scent), opacity .35s; transform: rotate(var(--r)); }
+.notes-behind > span { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.3); }
+.group:hover .notes-behind > span, .group:focus-visible .notes-behind > span { opacity: 1; transform: rotate(var(--r)); }
+
+/* the portfolio notice */
+.notice::backdrop { background: rgb(31 48 41 / .62); animation: backdrop .5s both; }
+@keyframes backdrop { from { opacity: 0; } }
+
+/* a glass shelf under each product; neighbours touch, so a row reads as one shelf */
+.shelf::after {
+  content: ""; position: absolute; inset-inline: 0; bottom: -10px; height: 10px;
+  background: linear-gradient(var(--color-surface), var(--color-mid) 30%, color-mix(in srgb, var(--color-mid) 60%, var(--color-bg)) 85%, var(--color-surface));
+}
+.shelf::before {
+  content: ""; position: absolute; inset-inline: 0; bottom: -34px; height: 24px;
+  background: linear-gradient(rgb(31 48 41 / .13), transparent);
 }

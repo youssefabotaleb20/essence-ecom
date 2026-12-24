@@ -40,3 +40,13 @@ export const FAMILIES = {
   powdery: { en: 'Powdery', es: 'Atalcado' },
   warm: { en: 'Warm', es: 'Cálido' },
 };
+
+/** The notes sorted by what they are, for "Shop by note". Every note appears exactly once. */
+export const NOTE_GROUPS = [
+  { id: 'citrus', name: { en: 'Citrus', es: 'Cítricos' }, notes: ['bergamot', 'lemon', 'mandarin', 'grapefruit'] },
+  { id: 'leaves', name: { en: 'Leaves and greens', es: 'Hojas y verdes' }, notes: ['figLeaf', 'violetLeaf', 'blackTea', 'cypress', 'juniper', 'oakmoss'] },
+  { id: 'spice', name: { en: 'Spice, seed and grain', es: 'Especias, semillas y grano' }, notes: ['pinkPepper', 'cardamom', 'ginger', 'carrotSeed', 'tonka', 'rice'] },
+  { id: 'flowers', name: { en: 'Flowers', es: 'Flores' }, notes: ['neroli', 'orangeBlossom', 'jasmine', 'iris'] },
+  { id: 'woods', name: { en: 'Woods and roots', es: 'Maderas y raíces' }, notes: ['cedar', 'guaiac', 'sandalwood', 'vetiver', 'birchTar'] },
+  { id: 'resins', name: { en: 'Resin, musk and salt', es: 'Resinas, almizcles y sal' }, notes: ['labdanum', 'benzoin', 'whiteMusk', 'suedeMusk', 'ambrette', 'seaSalt'] },
+];

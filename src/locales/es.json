@@ -15,8 +15,6 @@
   },
   "home": {
     "heroLine": "Fragancias y cuidado de la piel con cada nota y cada porcentaje en la etiqueta.",
-    "shopHero": "Comprar Salt Fig",
-    "seeAll": "Ver los doce",
     "scrollHint": "Desliza para llevarlo",
     "collection": "La colección",
     "collectionLine": "Seis fragancias y seis productos de cuidado de la piel. Cada nota y cada porcentaje está en la página.",
@@ -30,14 +28,16 @@
     "aboutLink": "Sobre la casa",
     "openProduct": "Ver {{name}}",
     "shopAll": "Ver la colección",
-    "featured": "Fragancia destacada"
+    "featured": "Fragancia destacada",
+    "noteIn": "{{note}}: en {{products}}."
   },
   "filter": {
     "all": "Todo",
     "fragrance": "Fragancias",
     "skincare": "Cuidado de la piel",
     "clear": "quitar",
-    "noteActive": "{{note}}, quitar"
+    "noteActive": "{{note}}, quitar",
+    "label": "Tipo de producto"
   },
   "stage": {
     "top": "Notas de salida, primeros 15 minutos",
@@ -47,7 +47,11 @@
     "hours": "{{hours}} horas",
     "topShort": "Salida",
     "heartShort": "Corazón",
-    "baseShort": "Fondo"
+    "baseShort": "Fondo",
+    "topWhen": "Primeros 15 minutos",
+    "heartWhen": "Las siguientes horas",
+    "baseWhen": "Hasta la noche",
+    "curve": "La intensidad de cada fase, hora a hora"
   },
   "product": {
     "edp": "Eau de parfum",
@@ -82,7 +86,8 @@
     "decrease": "Uno menos",
     "increase": "Uno más",
     "quantity": "Cantidad",
-    "count": "Bolsa, {{count}} productos"
+    "count_one": "Bolsa, {{count}} producto",
+    "count_other": "Bolsa, {{count}} productos"
   },
   "checkout": {
     "title": "Pago",
@@ -117,7 +122,8 @@
       "card": "Escribe un número de tarjeta de 16 dígitos.",
       "expiry": "Escribe la caducidad como MM/AA, por ejemplo 08/28.",
       "cvc": "Escribe los 3 dígitos del reverso de la tarjeta.",
-      "summary": "Revisa los campos marcados abajo."
+      "summary": "Revisa los campos marcados abajo.",
+      "expired": "Esta tarjeta ha caducado. Usa una fecha posterior, por ejemplo 08/28."
     }
   },
   "about": {
@@ -144,7 +150,7 @@
     }
   },
   "footer": {
-    "demo": "Essence es una demo de diseño de Youssef Abotaleb. Aquí no se vende nada.",
+    "demo": "Un proyecto de portfolio de Youssef Abotaleb, no una tienda real. Aquí no se vende nada.",
     "portfolio": "Ver el portfolio",
     "contact": "Contacto"
   },
@@ -152,5 +158,13 @@
     "title": "Esta página no existe.",
     "line": "Puede que se moviera al cambiar la colección.",
     "cta": "Ir a la tienda"
+  },
+  "notice": {
+    "title": "Este es un proyecto de portfolio",
+    "what": "Diseñé y programé Essence para mostrar mi trabajo de front-end. La casa, sus productos y sus precios son inventados.",
+    "safe": "Puedes probarlo todo, incluido el pago. No se cobra nada, no se envía nada y lo que escribes no sale de tu navegador. No uses un número de tarjeta real, por favor.",
+    "enter": "Echar un vistazo",
+    "portfolio": "Ver mi portfolio",
+    "by": "Diseñado y programado por Youssef Abotaleb"
   }
 }

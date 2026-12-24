@@ -2,7 +2,7 @@ export default function Field({ id, label, error, hint, as = 'input', className 
   const Tag = as;
   const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
   return (
-    <div className={`grid gap-1.5 ${className}`}>
+    <div className={`grid content-start gap-1.5 ${className}`}>
       <label htmlFor={id} className="ui text-sm">{label}</label>
       <Tag
         id={id} name={id} aria-invalid={error ? true : undefined} aria-describedby={describedBy}

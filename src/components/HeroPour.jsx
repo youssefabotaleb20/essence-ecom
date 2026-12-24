@@ -170,7 +170,7 @@ export default function HeroPour({ word, line, bottles, intro }) {
         {/* small bottles floating on the surface */}
         {bottles.map((b, i) => (
           <div key={b.slug} ref={(el) => { floats.current[i] = el; }} aria-hidden="true" className="pointer-events-none absolute left-0 top-0 h-[9svh] will-change-transform md:h-[17svh]" style={{ transform: `translate(${w * 0.8}px, ${h + 50}px)` }}>
-            <ProductArt product={b} level={0.7} label={false} className="h-full w-auto text-ink" />
+            <ProductArt product={b} level={0.7} wave ground={false} className="h-full w-auto text-ink" />
           </div>
         ))}
 

@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { useLang } from '../lib/useLang';
 import { ease } from '../lib/motion';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import SplitWord from '../components/SplitWord';
 import Field from '../components/Field';
 import ProductArt from '../components/ProductArt';
-import { fragrances } from '../data/products';
+import { bySlug, fragrances, skincare } from '../data/products';
 
 export default function About() {
   const { t } = useLang();
@@ -24,18 +24,11 @@ export default function About() {
       </section>
 
       <section data-tone="deep" className="grain on-deep gutter bg-deep py-24 text-deep-ink md:py-36">
-        <div className="mx-auto grid max-w-[1280px] gap-12">
-          <h2 className="narrow text-[48px] leading-none tracking-[-0.02em] md:text-[80px]">{t('about.makeTitle')}</h2>
-          <div className="grid gap-10 md:grid-cols-3">
-            {[1, 2, 3].map((n, i) => (
-              <motion.div key={n} className="grid content-start gap-3 border-t border-deep-line pt-6"
-                initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 0.8, ease, delay: i * 0.12 }}
-              >
-                <h3 className="semi text-2xl text-deep-accent">{t(`about.make${n}t`)}</h3>
-                <p className="text-lg text-deep-muted">{t(`about.make${n}`)}</p>
-              </motion.div>
-            ))}
-          </div>
+        <div className="mx-auto grid max-w-[1280px] gap-16 md:gap-28">
+          <h2 className="narrow text-[56px] leading-[0.95] tracking-[-0.02em] md:text-[110px]">{t('about.makeTitle')}</h2>
+          <Practice n={1} art={<Batch />} />
+          <Practice n={2} art={<Amounts />} flip />
+          <Practice n={3} art={<Refill />} />
         </div>
       </section>
 
@@ -44,11 +37,74 @@ export default function About() {
   );
 }
 
+function Practice({ n, art, flip = false }) {
+  const { t } = useLang();
+  return (
+    <div className="grid items-center gap-8 md:grid-cols-2 md:gap-20">
+      <div className={flip ? 'md:order-2' : ''}>{art}</div>
+      <div className="grid gap-4">
+        <h3 className="narrow text-[40px] leading-none tracking-[-0.02em] md:text-[64px]">{t(`about.make${n}t`)}</h3>
+        <p className="max-w-[38ch] text-lg text-deep-muted md:text-xl">{t(`about.make${n}`)}</p>
+      </div>
+    </div>
+  );
+}
+
+/** All 400 bottles of a batch, counted out as you scroll. */
+function Batch() {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.95', 'end 0.75'] });
+  const inset = useTransform(scrollYProgress, (v) => `inset(0 0 ${(1 - v) * 100}% 0)`);
+  const d = Array.from({ length: 400 }, (_, i) => {
+    const x = (i % 25) * 20 + 4, y = Math.floor(i / 25) * 24 + 4;
+    return `M${x + 3.5} ${y}h5v3h-5z M${x} ${y + 5}h12v13h-12z`;
+  }).join('');
+  return (
+    <div ref={ref} className="relative" aria-hidden="true">
+      <svg viewBox="0 0 500 388" className="h-auto w-full"><path d={d} fill="var(--color-deep-line)" /></svg>
+      <motion.svg viewBox="0 0 500 388" className="absolute inset-0 h-auto w-full" style={{ clipPath: inset }}><path d={d} fill="var(--color-fig)" /></motion.svg>
+    </div>
+  );
+}
+
+/** The range's skincare, percentages first. */
+function Amounts() {
+  const { pick } = useLang();
+  const rows = skincare.flatMap((p) => p.key).filter((k) => k.amount.endsWith('%')).sort((a, b) => parseFloat(b.amount) - parseFloat(a.amount)).slice(0, 5);
+  const most = parseFloat(rows[0].amount);
+  return (
+    <ul aria-hidden="true" className="grid gap-3">
+      {rows.map((k, i) => (
+        <li key={pick(k.name)} className="grid grid-cols-[64px_1fr] items-center gap-3 md:grid-cols-[120px_1fr]">
+          <span className="narrow tabular text-right font-sans text-[36px] leading-none tracking-[-0.03em] md:text-[56px]">{k.amount}</span>
+          <span className="relative block h-11 md:h-14">
+            <motion.span className="absolute inset-y-0 left-0 origin-left rounded-r-sm bg-deep-accent" style={{ width: `${(parseFloat(k.amount) / most) * 58}%` }} initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1, ease, delay: 0.1 + i * 0.08 }} />
+            <span className="ui absolute inset-y-0 flex items-center whitespace-nowrap text-sm" style={{ left: `calc(${(parseFloat(k.amount) / most) * 58}% + 12px)` }}>{pick(k.name)}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** An empty 100 ml bottle whose cap comes off and which fills again as you scroll past. */
+function Refill() {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.9', 'center 0.45'] });
+  const level = useTransform(scrollYProgress, [0.25, 0.9], [0.05, 0.86]);
+  const lift = useTransform(scrollYProgress, [0.05, 0.25, 0.9, 1], [0, 1, 1, 0]);
+  return (
+    <div ref={ref} aria-hidden="true" className="flex justify-center">
+      <ProductArt product={bySlug('black-tea-smoke')} level={level} lift={lift} wave className="h-[340px] w-auto pt-6 md:h-[480px]" />
+    </div>
+  );
+}
+
 function ShelfRow() {
   return (
-    <div aria-hidden="true" className="mx-auto mt-16 flex max-w-[1280px] items-end justify-between gap-2 overflow-hidden md:mt-24">
+    <div aria-hidden="true" className="mx-auto mt-16 flex max-w-[1280px] items-end justify-center overflow-hidden md:justify-between md:mt-24">
       {fragrances.map((f, i) => (
-        <motion.div key={f.slug} className="h-32 md:h-64"
+        <motion.div key={f.slug} className="h-[27vw] min-w-0 sm:h-40 md:h-64 lg:h-72"
           initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 1, ease, delay: 1 + i * 0.08 }}
         >
           <ProductArt product={f} label={false} className="h-full w-auto" />
