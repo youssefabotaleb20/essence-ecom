@@ -1,6 +1,6 @@
 # Essence redo: design
 
-Agreed with Youssef on 2026-11-12. Preview: https://claude.ai/artifact/LfNwZj2AEVA9JNHpkuwc8Z
+Agreed with Youssef on 2026-11-12.
 
 ## The idea: Accord
 A scent's structure is the layout. Every fragrance page scrolls through its top, heart and base notes in order, and the page moves from light sage to deep bottle green as it goes, the way the scent gets deeper on skin. Skincare uses the same structure for its key ingredients and their amounts. This light-to-dark scroll is the one bold thing; everything else stays quiet and precise.
