@@ -5,7 +5,7 @@ import NoteIndex from '../components/NoteIndex';
 import DiscoverySet from '../components/DiscoverySet';
 import HouseBand from '../components/HouseBand';
 import { bySlug } from '../data/products';
-import { NOTES } from '../data/notes';
+import { stagesFor } from '../lib/stages';
 import { useLang } from '../lib/useLang';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 
@@ -14,9 +14,7 @@ export default function Home({ intro }) {
   useDocumentTitle(null);
   const p = bySlug('salt-fig');
   const floating = ['orange-blossom-noon', 'salt-fig', 'black-tea-smoke'].map(bySlug);
-  const stages = ['top', 'heart', 'base'].map((s) => ({
-    id: s, label: t(`stage.${s}`), short: t(`stage.${s}Short`), words: p.notes[s].map((n) => pick(NOTES[n])), line: pick(p.say[s]),
-  }));
+  const stages = stagesFor(p, t, pick);
 
   return (
     <>

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { useLang } from '../lib/useLang';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import ProductArt from '../components/ProductArt';
-import { discoverySet } from '../data/products';
+import { bySlug } from '../data/products';
 
 export default function NotFound() {
   const { t } = useLang();
@@ -11,8 +11,8 @@ export default function NotFound() {
   return (
     <section data-tone="light" className="gutter grid min-h-[90svh] place-items-center bg-bg pt-24">
       <div className="grid justify-items-center gap-6 text-center">
-        <motion.div animate={{ rotate: [0, 8, -8, 0] }} transition={{ duration: 3, repeat: Infinity }} className="h-48">
-          <ProductArt product={discoverySet} level={0.08} className="h-full w-auto" />
+        <motion.div animate={{ rotate: [0, 7, -7, 0] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }} className="h-64" style={{ transformOrigin: '50% 92%' }}>
+          <ProductArt product={bySlug('salt-fig')} level={0.1} wave className="h-full w-auto" />
         </motion.div>
         <h1 className="narrow text-[44px] leading-none tracking-[-0.02em] md:text-[64px]">{t('notFound.title')}</h1>
         <p className="text-lg text-muted">{t('notFound.line')}</p>

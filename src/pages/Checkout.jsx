@@ -1,14 +1,21 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, animate, motion, useMotionValue } from 'framer-motion';
 import { useBag } from '../lib/bag';
 import { useLang } from '../lib/useLang';
 import { ease } from '../lib/motion';
+import { scrollToTop } from '../lib/smoothScroll';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import Field from '../components/Field';
 import ProductArt from '../components/ProductArt';
 
 const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+
+/** A card is good until the last day of its expiry month. */
+function expired(v) {
+  const [m, y] = v.split('/').map(Number);
+  return new Date(2000 + y, m, 1) <= new Date();
+}
 
 function validate(f) {
   const e = {};
@@ -19,6 +26,7 @@ function validate(f) {
   if (!f.country.trim()) e.country = 'country';
   if (f.card.replace(/\s/g, '').length !== 16) e.card = 'card';
   if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(f.expiry.trim())) e.expiry = 'expiry';
+  else if (expired(f.expiry.trim())) e.expiry = 'expired';
   if (!/^\d{3}$/.test(f.cvc.trim())) e.cvc = 'cvc';
   return e;
 }
@@ -32,6 +40,9 @@ export default function Checkout() {
   const [tried, setTried] = useState(false);
   const [state, setState] = useState('form'); // form | placing | placed
   const [order, setOrder] = useState(null);
+  const timer = useRef(0);
+  // leaving mid-order cancels it, so the bag isn't emptied behind the visitor's back
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   const onChange = (k) => (e) => {
     let v = e.target.value;
@@ -45,6 +56,7 @@ export default function Checkout() {
 
   const onSubmit = (e) => {
     e.preventDefault();
+    if (state === 'placing') return;
     setTried(true);
     const errs = validate(f);
     setErrors(errs);
@@ -54,7 +66,7 @@ export default function Checkout() {
     }
     setState('placing');
     setOrder({ lines: bag.lines, total: bag.subtotal, name: f.name.trim().split(' ')[0] });
-    setTimeout(() => { setState('placed'); bag.clear(); window.scrollTo({ top: 0 }); }, 1400);
+    timer.current = setTimeout(() => { setState('placed'); bag.clear(); scrollToTop(); }, 1400);
   };
 
   const err = (k) => (errors[k] ? t(`checkout.errors.${errors[k]}`) : undefined);
@@ -106,15 +118,10 @@ export default function Checkout() {
             </div>
           </Step>
 
-          <button type="submit" disabled={state === 'placing'} className="ui relative overflow-hidden rounded-sm bg-accent px-6 py-4 text-sm text-surface disabled:opacity-90 lg:hidden">
-            {state === 'placing' ? t('checkout.placing') : `${t('checkout.place')}, ${price(bag.subtotal)}`}
+          <button type="submit" disabled={state === 'placing'} className="ui relative w-full overflow-hidden rounded-sm bg-accent px-6 py-4 text-sm text-surface">
+            {state === 'placing' && <motion.span className="absolute inset-y-0 left-0 bg-deep/30" initial={{ width: '0%' }} animate={{ width: '100%' }} transition={{ duration: 1.4 }} />}
+            <span className="relative">{state === 'placing' ? t('checkout.placing') : `${t('checkout.place')}, ${price(bag.subtotal)}`}</span>
           </button>
-          <div className="hidden lg:block">
-            <button type="submit" disabled={state === 'placing'} className="ui relative w-full overflow-hidden rounded-sm bg-accent px-6 py-4 text-sm text-surface">
-              {state === 'placing' && <motion.span className="absolute inset-y-0 left-0 bg-deep/30" initial={{ width: '0%' }} animate={{ width: '100%' }} transition={{ duration: 1.4 }} />}
-              <span className="relative">{state === 'placing' ? t('checkout.placing') : `${t('checkout.place')}, ${price(bag.subtotal)}`}</span>
-            </button>
-          </div>
         </form>
 
         <aside aria-labelledby="summary-title" className="order-first grid content-start gap-5 rounded-md bg-surface p-6 lg:sticky lg:top-28 lg:order-none">
@@ -122,7 +129,7 @@ export default function Checkout() {
           <ul className="grid gap-4">
             {bag.lines.map((l) => (
               <li key={`${l.slug}-${l.ml}`} className="grid grid-cols-[56px_1fr_auto] items-center gap-4">
-                <div className="grid h-16 place-items-center rounded-sm bg-bg"><ProductArt product={l.product} wave={false} label={false} className="h-14" /></div>
+                <div className="grid h-16 place-items-center rounded-sm bg-bg"><ProductArt product={l.product} label={false} className="h-14" /></div>
                 <div className="grid">
                   <span className="semi font-sans text-base">{l.product.name}</span>
                   <span className="ui text-xs text-muted">{l.ml} ml × {l.qty}</span>
@@ -156,15 +163,26 @@ function Step({ title, i, children }) {
 
 function Placed({ order }) {
   const { t, price } = useLang();
+  const title = useRef(null);
+  const level = useMotionValue(0.04);
+  useEffect(() => {
+    title.current?.focus({ preventScroll: true });
+    const c = animate(level, 0.86, { duration: 2.2, ease: [0.45, 0, 0.2, 1], delay: 0.35 });
+    return () => c.stop();
+  }, [level]);
   return (
-    <section data-tone="deep" className="grain on-deep gutter grid min-h-[100svh] place-items-center bg-deep pt-24 text-deep-ink">
-      <div className="grid max-w-[560px] justify-items-center gap-8 text-center">
-        <svg viewBox="0 0 120 120" className="h-28 w-28" aria-hidden="true">
-          <motion.circle cx="60" cy="60" r="54" fill="none" stroke="var(--color-deep-accent)" strokeWidth="3" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, ease }} />
-          <motion.path d="M38 62 L54 77 L84 45" fill="none" stroke="var(--color-deep-accent)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, ease, delay: 0.9 }} />
-        </svg>
-        <h1 className="narrow text-[56px] leading-none tracking-[-0.02em] md:text-[88px]">{t('checkout.placed')}</h1>
-        <p className="text-lg text-deep-muted" role="status">{t('checkout.placedLine', { name: order.name })}</p>
+    <section data-tone="deep" className="grain on-deep gutter grid min-h-[100svh] place-items-center bg-deep pb-16 pt-24 text-deep-ink">
+      <div className="grid max-w-[640px] justify-items-center gap-7 text-center">
+        {/* what was ordered fills up */}
+        <div aria-hidden="true" className="flex items-end justify-center">
+          {order.lines.slice(0, 4).map((l, i) => (
+            <motion.div key={`${l.slug}-${l.ml}`} initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8, ease, delay: 0.1 + i * 0.1 }} className={order.lines.length > 2 ? 'h-36 md:h-52' : 'h-56 md:h-72'}>
+              <ProductArt product={l.product} level={level} wave className="h-full w-auto" />
+            </motion.div>
+          ))}
+        </div>
+        <h1 ref={title} tabIndex={-1} className="narrow text-[56px] leading-none tracking-[-0.02em] outline-none md:text-[88px]">{t('checkout.placed')}</h1>
+        <p className="max-w-[44ch] text-lg text-deep-muted" role="status">{t('checkout.placedLine', { name: order.name })}</p>
         <p className="ui tabular text-sm">{t('checkout.total')}: {price(order.total)}</p>
         <Link to="/shop" className="ui rounded-sm bg-deep-accent px-6 py-4 text-sm text-deep">{t('product.back')}</Link>
       </div>

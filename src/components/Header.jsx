@@ -7,6 +7,7 @@ import { BagIcon, CloseIcon, MenuIcon } from './Icons';
 import { useBag } from '../lib/bag';
 import { useLang } from '../lib/useLang';
 import { ease } from '../lib/motion';
+import { useScrollLock } from '../lib/smoothScroll';
 
 /** Reads the tone of whatever band sits under the header so it can switch to light text on the deep green. */
 function useToneUnderHeader() {
@@ -59,6 +60,7 @@ export default function Header({ intro }) {
   const [menu, setMenu] = useState(false);
   const { pathname } = useLocation();
   const bump = useAnimationControls();
+  useScrollLock(menu);
 
   useEffect(() => setMenu(false), [pathname]);
   useEffect(() => {

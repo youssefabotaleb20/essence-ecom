@@ -15,8 +15,6 @@
   },
   "home": {
     "heroLine": "Fragrance and skincare with every note and every percentage on the label.",
-    "shopHero": "Shop Salt Fig",
-    "seeAll": "See all twelve",
     "scrollHint": "Scroll to wear it",
     "collection": "The collection",
     "collectionLine": "Six fragrances and six skincare pieces. Every note and every percentage is on the page.",
@@ -30,14 +28,16 @@
     "aboutLink": "About the house",
     "openProduct": "View {{name}}",
     "shopAll": "Shop the collection",
-    "featured": "Featured fragrance"
+    "featured": "Featured fragrance",
+    "noteIn": "{{note}} is in {{products}}."
   },
   "filter": {
     "all": "All",
     "fragrance": "Fragrance",
     "skincare": "Skincare",
     "clear": "clear",
-    "noteActive": "{{note}}, clear"
+    "noteActive": "{{note}}, clear",
+    "label": "Product type"
   },
   "stage": {
     "top": "Top notes, first 15 minutes",
@@ -47,7 +47,11 @@
     "hours": "{{hours}} hours",
     "topShort": "Top",
     "heartShort": "Heart",
-    "baseShort": "Base"
+    "baseShort": "Base",
+    "topWhen": "First 15 minutes",
+    "heartWhen": "The next few hours",
+    "baseWhen": "Into the evening",
+    "curve": "How strong each stage is, hour by hour"
   },
   "product": {
     "edp": "Eau de parfum",
@@ -82,7 +86,8 @@
     "decrease": "One fewer",
     "increase": "One more",
     "quantity": "Quantity",
-    "count": "Bag, {{count}} items"
+    "count_one": "Bag, {{count}} item",
+    "count_other": "Bag, {{count}} items"
   },
   "checkout": {
     "title": "Checkout",
@@ -117,7 +122,8 @@
       "card": "Enter a 16-digit card number.",
       "expiry": "Enter the expiry as MM/YY, like 08/28.",
       "cvc": "Enter the 3 digits on the back of the card.",
-      "summary": "Check the fields marked below."
+      "summary": "Check the fields marked below.",
+      "expired": "This card has expired. Use a later date, like 08/28."
     }
   },
   "about": {
@@ -144,7 +150,7 @@
     }
   },
   "footer": {
-    "demo": "Essence is a design demo by Youssef Abotaleb. Nothing here is for sale.",
+    "demo": "A portfolio project by Youssef Abotaleb, not a real shop. Nothing here is for sale.",
     "portfolio": "See the portfolio",
     "contact": "Contact"
   },
@@ -152,5 +158,13 @@
     "title": "This page doesn't exist.",
     "line": "It may have moved when the range changed.",
     "cta": "Go to the shop"
+  },
+  "notice": {
+    "title": "This is a portfolio project",
+    "what": "I designed and built Essence to show my front-end work. The house, its products and its prices are invented.",
+    "safe": "You can try everything, including the checkout. Nothing is charged, nothing ships, and what you type never leaves your browser. Please don't use a real card number.",
+    "enter": "Look around",
+    "portfolio": "See my portfolio",
+    "by": "Designed and built by Youssef Abotaleb"
   }
 }

@@ -1,6 +1,8 @@
 # Essence
 
-A storefront for Essence, an invented fragrance and skincare house, built as a front-end demo for [Youssef Abotaleb's portfolio](https://youssefabotaleb20.github.io/Portfolio/). Every fragrance page scrolls through its top, heart and base notes, and the page moves from sage to bottle green as the scent gets deeper. Nothing can really be bought: the brand, the products and the checkout are all made up.
+A storefront for Essence, an invented fragrance and skincare house, built as a front-end demo for [Youssef Abotaleb's portfolio](https://youssefabotaleb20.github.io/Portfolio/). Every fragrance page scrolls through its top, heart and base notes: the raw materials drift in as drawings, are pulled into the open bottle, and the page moves from sage to bottle green as the scent gets deeper.
+
+It's a portfolio project, not a real shop. The brand, the products and the checkout are all made up, and the site says so in a notice on the first visit and in the footer of every page.
 
 **Live demo:** https://youssefabotaleb20.github.io/essence-ecom/
 
@@ -10,12 +12,13 @@ React 19, Vite 6, Tailwind CSS 4 (our own design tokens, no component library), 
 
 ## Features
 
-- Home with the Salt Fig notes scroll, the collection as an index list, shop by note, the discovery set and the house story
+- Home with the pour hero, the Salt Fig notes scroll, the collection as an index list, all 31 notes as drawings to shop by, the discovery set and the house story
 - Shop with fragrance, skincare and note filters (`/shop?type=skincare`, `/shop?note=vetiver`)
-- Product pages: fragrances scroll through their notes, skincare through its key ingredients and their amounts
-- 12 products plus a discovery set, drawn as SVG bottles in each product's liquid colour
+- Product pages: fragrances scroll through their notes and show how long each stage lasts; skincare draws the molecule of each key ingredient next to its amount
+- 12 products plus a discovery set, drawn as SVG glass with moving liquid, their own caps, and labels that print the real notes and percentages in the current language
 - Bag (side panel on desktop, draggable bottom sheet on phones), kept in `localStorage`
 - Mock checkout with field validation and an order confirmation
+- Back returns to where you were on the page
 - About page with a mock contact form
 - English and Spanish
 - Heavy motion that turns off with the system's reduced-motion setting

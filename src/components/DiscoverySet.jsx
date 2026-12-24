@@ -7,7 +7,7 @@ import { discoverySet, fragrances } from '../data/products';
 import { useLang } from '../lib/useLang';
 import { ease, useIsMobile } from '../lib/motion';
 
-/** Six vials that start stacked as one and fan out into a row as the section scrolls in. On phones they become a swipeable row. */
+/** Six vials that start stacked as one and fan out into a row as the section scrolls in. On phones all six stand side by side. */
 export default function DiscoverySet() {
   const { t, price } = useLang();
   const ref = useRef(null);
@@ -26,21 +26,21 @@ export default function DiscoverySet() {
         </div>
 
         {mobile ? (
-          <ul className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 no-scrollbar">
+          <ul className="grid grid-cols-6 gap-2">
             {fragrances.map((f, i) => (
               <motion.li
-                key={f.slug} className="snap-center"
-                initial={{ y: 60, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.7, ease, delay: i * 0.06 }}
+                key={f.slug}
+                initial={{ y: 90, rotate: (i - 2.5) * 8, opacity: 0 }} whileInView={{ y: 0, rotate: 0, opacity: 1 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.8, ease, delay: i * 0.07 }}
               >
-                <Link to={`/p/${f.slug}`} className="grid w-28 justify-items-center gap-3 rounded-md bg-bg/60 px-3 py-5">
-                  <ProductArt product={{ ...f, shape: 'vial' }} className="h-40 w-auto" />
-                  <span className="ui text-center text-xs leading-tight">{f.name}</span>
+                <Link to={`/p/${f.slug}`} className="grid justify-items-center gap-2 active:scale-95 transition-transform">
+                  <ProductArt product={{ ...f, shape: 'vial' }} wave className="h-auto w-full max-w-[52px]" />
+                  <span className="narrow text-center font-sans text-[13px] leading-[1.1]">{f.name}</span>
                 </Link>
               </motion.li>
             ))}
           </ul>
         ) : (
-          <div className="relative h-[460px]" aria-hidden="true">
+          <div className="relative h-[520px]" aria-hidden="true">
             {fragrances.map((f, i) => <FanVial key={f.slug} f={f} i={i} n={fragrances.length} progress={scrollYProgress} />)}
           </div>
         )}
@@ -51,14 +51,14 @@ export default function DiscoverySet() {
 
 function FanVial({ f, i, n, progress }) {
   const offset = i - (n - 1) / 2;
-  const x = useTransform(progress, [0.15, 1], [0, offset * 96]);
-  const rotate = useTransform(progress, [0.15, 1], [offset * 3, offset * 7]);
+  const x = useTransform(progress, [0.15, 1], [0, offset * 90]);
+  const rotate = useTransform(progress, [0.15, 1], [offset * 3, offset * 6]);
   const y = useTransform(progress, [0.15, 1], [0, Math.abs(offset) * 22]);
   return (
-    <motion.div style={{ x, rotate, y }} className="absolute left-1/2 top-0 h-[400px] w-[100px] -translate-x-1/2 origin-bottom">
+    <motion.div style={{ x, rotate, y }} className="absolute left-1/2 top-0 h-[460px] w-[100px] -translate-x-1/2 origin-bottom">
       <Link to={`/p/${f.slug}`} tabIndex={-1} className="group grid h-full justify-items-center">
-        <motion.div whileHover={{ y: -24 }} transition={{ type: 'spring', stiffness: 300, damping: 18 }} className="h-[340px]">
-          <ProductArt product={{ ...f, shape: 'vial' }} className="h-full w-auto" />
+        <motion.div whileHover={{ y: -24 }} transition={{ type: 'spring', stiffness: 300, damping: 18 }} className="h-[410px]">
+          <ProductArt product={{ ...f, shape: 'vial' }} wave="hover" className="h-full w-auto" />
         </motion.div>
         <span className="ui mt-2 whitespace-nowrap text-xs opacity-0 transition-opacity group-hover:opacity-100">{f.name}</span>
       </Link>

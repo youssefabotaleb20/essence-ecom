@@ -1,54 +1,52 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { noteIndex } from '../data/products';
-import { NOTES } from '../data/notes';
+import { bySlug, noteIndex } from '../data/products';
+import { NOTES, NOTE_GROUPS } from '../data/notes';
 import { useLang } from '../lib/useLang';
-import { ease, useIsMobile } from '../lib/motion';
+import { ease } from '../lib/motion';
+import NoteArt from './NoteArt';
 
-/** Every note in the range as words. Desktop: a field of words that sharpen on hover. Phone: every note as a tappable chip, all visible at once. */
+/** Every raw material in the range as a drawing, sorted by what it is. All of them are visible at once. */
 export default function NoteIndex() {
-  const { t, pick } = useLang();
-  const mobile = useIsMobile();
-  const notes = [...noteIndex.entries()];
+  const { t, pick, lang } = useLang();
+  const [hover, setHover] = useState(null);
+  const list = new Intl.ListFormat(lang, { type: 'conjunction' });
+  const where = hover && t('home.noteIn', { note: pick(NOTES[hover]), products: list.format(noteIndex.get(hover).map((s) => bySlug(s).name)) });
 
   return (
-    <section aria-labelledby="notes-title" data-tone="light" className="relative overflow-hidden bg-surface py-24 md:py-36">
-      <div className="gutter mx-auto mb-10 grid max-w-[1280px] gap-4 md:mb-16">
-        <h2 id="notes-title" className="narrow text-[56px] leading-[0.95] tracking-[-0.02em] md:text-[96px]">{t('home.byNote')}</h2>
-        <p className="max-w-[40ch] text-lg text-muted">{t('home.byNoteLine')}</p>
-      </div>
+    <section aria-labelledby="notes-title" data-tone="light" className="gutter relative overflow-hidden bg-surface py-24 md:py-32">
+      <div className="mx-auto max-w-[1280px]">
+        <div className="mb-12 grid gap-4 md:mb-16">
+          <h2 id="notes-title" className="narrow text-[56px] leading-[0.95] tracking-[-0.02em] md:text-[96px]">{t('home.byNote')}</h2>
+          <p className="min-h-[1.6em] max-w-[52ch] text-lg text-muted">{where || t('home.byNoteLine')}</p>
+        </div>
 
-      {mobile ? (
-        <ul className="gutter flex flex-wrap gap-2">
-          {notes.map(([key, slugs]) => (
-            <li key={key}>
-              <Link to={`/shop?note=${key}`} className="ui flex items-baseline gap-1.5 rounded-full border border-line bg-bg px-4 py-2.5 text-sm active:scale-95 transition-transform">
-                {pick(NOTES[key])}<span className="tabular text-xs text-muted">{slugs.length}</span>
-              </Link>
-            </li>
+        <div className="grid gap-x-16 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-y-16">
+          {NOTE_GROUPS.map((g) => (
+            <section key={g.id} aria-labelledby={`g-${g.id}`}>
+              <h3 id={`g-${g.id}`} className="semi mb-5 border-b border-line pb-3 text-lg">{pick(g.name)}</h3>
+              <ul className="grid grid-cols-4 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-5" onPointerLeave={() => setHover(null)}>
+                {g.notes.map((key, i) => (
+                  <motion.li
+                    key={key}
+                    initial={{ opacity: 0, scale: 0.3, rotate: i % 2 ? 40 : -40 }} whileInView={{ opacity: 1, scale: 1, rotate: 0 }} viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.8, ease, delay: i * 0.06 }}
+                  >
+                    <Link
+                      to={`/shop?note=${key}`} className="group grid justify-items-center gap-2.5 text-center"
+                      onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(key)} onFocus={() => setHover(key)} onBlur={() => setHover(null)}
+                    >
+                      <NoteArt note={key} className="h-[68px] w-[68px] transition-transform duration-500 [transition-timing-function:var(--ease-scent)] group-hover:-translate-y-1.5 group-hover:rotate-[10deg] group-hover:scale-[1.16] group-focus-visible:scale-[1.16] group-active:scale-95 md:h-[92px] md:w-[92px]" />
+                      <span className="semi font-sans text-[13px] leading-tight md:text-sm">{pick(NOTES[key])}</span>
+                    </Link>
+                  </motion.li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </ul>
-      ) : (
-        <ul className="gutter mx-auto flex max-w-[1280px] flex-wrap items-baseline gap-x-8 gap-y-2">
-          {notes.map(([key, slugs], i) => (
-            <motion.li
-              key={key}
-              initial={{ opacity: 0, filter: 'blur(12px)', y: 30 }}
-              whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.9, ease, delay: (i % 10) * 0.05 }}
-            >
-              <Link
-                to={`/shop?note=${key}`}
-                className="group relative inline-flex items-start font-sans text-[54px] leading-[1.08] tracking-[-0.02em] text-ink/45 transition-[color,font-variation-settings] duration-500 [font-variation-settings:'wdth'_75] hover:text-ink hover:[font-variation-settings:'wdth'_112] focus-visible:text-ink"
-              >
-                {pick(NOTES[key])}
-                <sup className="ui tabular ml-1 mt-3 text-xs text-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">{slugs.length}</sup>
-              </Link>
-            </motion.li>
-          ))}
-        </ul>
-      )}
+        </div>
+      </div>
     </section>
   );
 }

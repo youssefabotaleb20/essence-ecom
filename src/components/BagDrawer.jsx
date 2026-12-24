@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useBag } from '../lib/bag';
 import { useLang } from '../lib/useLang';
 import { useIsMobile, ease } from '../lib/motion';
+import { useScrollLock } from '../lib/smoothScroll';
 import { discoverySet } from '../data/products';
 import ProductArt from './ProductArt';
 import QtyStepper from './QtyStepper';
@@ -17,6 +18,7 @@ export default function BagDrawer() {
   const panel = useRef(null);
   const lastFocus = useRef(null);
 
+  useScrollLock(bag.open);
   useEffect(() => {
     if (!bag.open) return;
     lastFocus.current = document.activeElement;
@@ -81,7 +83,7 @@ export default function BagDrawer() {
                         className="flex gap-4 border-t border-line py-4"
                       >
                         <div className="grid h-24 w-20 shrink-0 place-items-center rounded-sm bg-bg">
-                          <ProductArt product={l.product} wave={false} label={false} className="h-20" />
+                          <ProductArt product={l.product} label={false} className="h-20" />
                         </div>
                         <div className="flex min-w-0 flex-1 flex-col gap-2">
                           <div className="flex items-baseline justify-between gap-3">

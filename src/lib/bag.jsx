@@ -8,7 +8,11 @@ function load() {
   try {
     const raw = localStorage.getItem(KEY);
     const items = raw ? JSON.parse(raw) : [];
-    return Array.isArray(items) ? items.filter((i) => bySlug(i.slug)) : [];
+    if (!Array.isArray(items)) return [];
+    // keep only lines that still match the range, with a whole quantity from 1 to 10
+    return items
+      .filter((i) => bySlug(i?.slug)?.sizes.some((s) => s.ml === i.ml))
+      .map(({ slug, ml, qty }) => ({ slug, ml, qty: Math.min(10, Math.max(1, Math.trunc(Number(qty)) || 1)) }));
   } catch {
     return [];
   }
