@@ -1,4 +1,7 @@
 {
+  "shell": {
+    "loading": "Cargando la página…"
+  },
   "nav": {
     "shop": "Tienda",
     "about": "La casa",

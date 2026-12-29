@@ -21,6 +21,7 @@ React 19, Vite 6, Tailwind CSS 4 (our own design tokens, no component library), 
 - Back returns to where you were on the page
 - About page with a mock contact form
 - English and Spanish
+- The first screen shows before the script has downloaded, so a slow connection never means a blank page
 - Heavy motion that turns off with the system's reduced-motion setting
 
 ## Run locally

@@ -1,0 +1,17 @@
+/* Only for the static first screen. Everything else in it uses the app's own classes. */
+html:has(#shell) { overflow-y: scroll; } /* the full page has a scrollbar: keep its place, so nothing shifts */
+html[lang="es"] #shell [data-l="en"], html:not([lang="es"]) #shell [data-l="es"] { display: none; }
+#shell.is-other [data-hero], #shell:not(.is-other) [data-other] { display: none; }
+#shell .shell-word { font: 500 100px var(--font-word); font-stretch: 75%; font-variation-settings: "wdth" 75; }
+#shell .shell-mark { font-family: var(--font-word); font-variation-settings: "wdth" 75; letter-spacing: -0.02em; animation: shell-mark 1.4s .2s cubic-bezier(.22,1,.36,1) backwards; }
+#shell .shell-drop { animation: shell-drop .5s 1.2s cubic-bezier(.34,1.7,.5,1) backwards; }
+#shell .shell-buttons { animation: shell-in .8s 1.2s var(--ease-scent) backwards; }
+#shell .shell-loading { animation: shell-in .4s 1s backwards; }
+#shell .shell-en, #shell .shell-es { opacity: .6; }
+html:not([lang="es"]) #shell .shell-en, html[lang="es"] #shell .shell-es { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+#shell .is-tapped { animation: shell-wait 1s ease-in-out infinite alternate; }
+@keyframes shell-mark { from { font-variation-settings: "wdth" 125; letter-spacing: .04em; } }
+@keyframes shell-drop { from { transform: translateY(-1.2em); opacity: 0; } }
+@keyframes shell-in { from { transform: translateY(20px); opacity: 0; } }
+@keyframes shell-wait { to { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { #shell * { animation: none !important; } }

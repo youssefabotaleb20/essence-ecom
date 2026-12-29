@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion';
 import { BagProvider } from './lib/bag';
@@ -6,16 +6,11 @@ import { useSmoothScroll, scrollToEl, scrollToY } from './lib/smoothScroll';
 import { useFinePointer } from './lib/motion';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import BagDrawer from './components/BagDrawer';
 import Droplet from './components/Droplet';
 import PortfolioNotice from './components/PortfolioNotice';
 import PageVeil from './components/PageVeil';
 import Home from './pages/Home';
-const Shop = lazy(() => import('./pages/Shop'));
-const Product = lazy(() => import('./pages/Product'));
-const Checkout = lazy(() => import('./pages/Checkout'));
-const About = lazy(() => import('./pages/About'));
-const NotFound = lazy(() => import('./pages/NotFound'));
+import { About, BagDrawer, Checkout, NotFound, Product, Shop, preloadPages } from './lib/chunks';
 
 function Shell() {
   const location = useLocation();
@@ -25,6 +20,7 @@ function Shell() {
     try { const seen = sessionStorage.getItem('essence-intro'); sessionStorage.setItem('essence-intro', '1'); return !seen; } catch { return true; }
   });
   useSmoothScroll(fine && !reduce);
+  useEffect(preloadPages, []);
 
   // Remember how far down each history entry was, so Back returns to the same place.
   const navType = useNavigationType();
@@ -60,7 +56,7 @@ function Shell() {
     let tries = 0, id = 0;
     const go = () => {
       const el = document.getElementById(location.hash.slice(1));
-      if (el) scrollToEl(el); else if (tries++ < 20) id = setTimeout(go, 150);
+      if (el) scrollToEl(el); else if (tries++ < 100) id = setTimeout(go, 150);
     };
     id = setTimeout(go, 650);
     return () => clearTimeout(id);
@@ -86,7 +82,7 @@ function Shell() {
           <Footer />
         </PageVeil>
       </AnimatePresence>
-      <BagDrawer />
+      <Suspense fallback={null}><BagDrawer /></Suspense>
       <Droplet />
       <PortfolioNotice intro={intro} />
     </div>
