@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { animate, motion, useAnimationFrame, useMotionValue, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useAnimationFrame, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import ProductArt from './ProductArt';
 import Magnetic from './Magnetic';
 import { useLang } from '../lib/useLang';
 import { C } from '../lib/tokens';
 import { ease } from '../lib/motion';
+import { firstScreen } from '../lib/firstScreen';
+import { POUR, heroLayout, pourAt, surfaceAt, wavePaths } from '../lib/pour';
 
 /**
  * Home hero. The screen fills with dark liquid behind a full-width "Essence"; where the wave crosses
@@ -25,7 +27,8 @@ export default function HeroPour({ word, line, bottles, intro }) {
   const floats = useRef([]);
   const [size, setSize] = useState({ w: 1440, h: 900 });
   const ripples = useRef([]);
-  const pour = useMotionValue(reduce ? 1 : 0);
+  // The static first screen may have been pouring for a while already: carry on from there.
+  const [{ start, taken, elapsed }] = useState(() => firstScreen.take());
 
   const { scrollYProgress } = useScroll({ target: track, offset: ['start start', 'end start'] });
   const drain = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
@@ -39,30 +42,19 @@ export default function HeroPour({ word, line, bottles, intro }) {
     return () => io.disconnect();
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = stage.current;
+    setSize({ w: el.clientWidth, h: el.clientHeight }); // before the first paint
     const ro = new ResizeObserver(([e]) => setSize({ w: e.contentRect.width, h: e.contentRect.height }));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (reduce) return;
-    const c = animate(pour, 1, { duration: 2.2, ease: [0.65, 0, 0.35, 1], delay: intro ? 0.9 : 0.25 });
-    return () => c.stop();
-  }, [pour, reduce, intro]);
-
   const { w, h } = size;
-  const mobile = w < 768;
-  const gutter = mobile ? 20 : 40;
-  const fill = mobile ? 0.34 : 0.46; // share of the screen under the liquid at rest
-  const fontSize = Math.min((w - gutter * 2) / (mobile ? 1.5 : 1.75), h * (mobile ? 0.34 : 0.58));
-  const baseline = h * (1 - fill) + fontSize * 0.36;
+  const { mobile, gutter, fill, fontSize, baseline } = heroLayout(w, h);
 
   const surface = (x, time, level) => {
-    let y = level
-      + Math.sin(x * 0.005 + time * 0.8) * (mobile ? 6 : 10)
-      + Math.sin(x * 0.013 - time * 1.1) * (mobile ? 2 : 3);
+    let y = surfaceAt(x, time, level, mobile);
     for (const r of ripples.current) {
       const age = time - r.t;
       const d = Math.abs(x - r.x);
@@ -71,22 +63,14 @@ export default function HeroPour({ word, line, bottles, intro }) {
     return y;
   };
 
-  useAnimationFrame((ms) => {
-    if (!visible.current) return; // off screen: stop drawing
+  const draw = (ms) => {
     const time = reduce ? 0 : ms / 1000;
     ripples.current = ripples.current.filter((r) => time - r.t < 3);
-    const level = h - h * fill * pour.get() * drain.get();
-    const step = mobile ? 14 : 18;
-    let a = '', b = '';
-    for (let x = 0; x <= w + step; x += step) {
-      const y = surface(x, time, level);
-      a += `${x === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`;
-      b += `${x === 0 ? 'M' : 'L'}${x.toFixed(1)} ${(y - 10 + Math.sin(x * 0.01 + time * 0.8) * 8).toFixed(1)}`;
-    }
-    const close = `L${w + step} ${h + 2} L0 ${h + 2} Z`;
-    waveA.current?.setAttribute('d', a + close);
-    waveB.current?.setAttribute('d', b + close);
-    clip.current?.setAttribute('d', a + close);
+    const level = h - h * fill * (reduce ? 1 : pourAt(performance.now() / 1000 - start)) * drain.get();
+    const { front, back } = wavePaths({ w, h, time, mobile, surface: (x) => surface(x, time, level) });
+    waveA.current?.setAttribute('d', front);
+    waveB.current?.setAttribute('d', back);
+    clip.current?.setAttribute('d', front);
     floats.current.forEach((el, i) => {
       if (!el) return;
       const bx = w * (mobile ? FLOAT.mobile : FLOAT.desktop)[i];
@@ -95,7 +79,12 @@ export default function HeroPour({ word, line, bottles, intro }) {
       const bob = Math.sin(time * 1.3 + i * 2) * 4;
       el.style.transform = `translate(${bx - el.offsetWidth / 2}px, ${(y1 + y2) / 2 - el.offsetHeight * 0.6 + bob}px) rotate(${tilt + (i - 1) * 6}deg)`;
     });
-  });
+  };
+  useAnimationFrame((ms) => { if (visible.current) draw(ms); }); // off screen: stop drawing
+  // a new size is drawn before it's painted, so there is never a frame without water
+  const drawNow = useRef(draw);
+  useLayoutEffect(() => { drawNow.current = draw; });
+  useLayoutEffect(() => { drawNow.current(performance.now()); }, [w, h]);
 
   const addRipple = (clientX) => {
     if (reduce) return;
@@ -111,7 +100,7 @@ export default function HeroPour({ word, line, bottles, intro }) {
   // (SVG textLength isn't applied the same way in every browser, which clipped the word in Safari.)
   const measure = useRef(null);
   const [sx, setSx] = useState(1);
-  useEffect(() => {
+  useLayoutEffect(() => {
     let alive = true;
     const fit = () => {
       const el = measure.current;
@@ -124,7 +113,7 @@ export default function HeroPour({ word, line, bottles, intro }) {
     return () => { alive = false; };
   }, [w, gutter, fontSize, word]);
 
-  const textStyle = { fontFamily: 'var(--font-sans)', fontVariationSettings: '"wdth" 75', fontStretch: '75%', fontWeight: 500 };
+  const textStyle = { fontFamily: 'var(--font-word)', fontVariationSettings: '"wdth" 75', fontStretch: '75%', fontWeight: 500 };
   const name = (
     <g transform={`translate(${w / 2} ${baseline}) scale(${sx} 1)`}>
       <text x="0" y="0" textAnchor="middle" fontSize={fontSize} style={textStyle}>{word}</text>
@@ -154,7 +143,7 @@ export default function HeroPour({ word, line, bottles, intro }) {
           <text ref={measure} x="0" y="-9999" fontSize={fontSize} style={textStyle} opacity="0">{word}</text>
 
           {/* name above the liquid */}
-          <motion.g fill={C.ink} initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: intro ? 0.5 : 0.1 }}>{name}</motion.g>
+          <motion.g fill={C.ink} initial={reduce || taken ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: intro ? 0.5 : 0.1 }}>{name}</motion.g>
 
           {/* liquid */}
           <path ref={waveB} fill={C.deepSurface} opacity=".55" />
@@ -170,14 +159,17 @@ export default function HeroPour({ word, line, bottles, intro }) {
         {/* small bottles floating on the surface */}
         {bottles.map((b, i) => (
           <div key={b.slug} ref={(el) => { floats.current[i] = el; }} aria-hidden="true" className="pointer-events-none absolute left-0 top-0 h-[9svh] will-change-transform md:h-[17svh]" style={{ transform: `translate(${w * 0.8}px, ${h + 50}px)` }}>
-            <ProductArt product={b} level={0.7} wave ground={false} className="h-full w-auto text-ink" />
+            {/* over the static first screen the water is already up, so they surface instead of riding in on it */}
+            <motion.div className="h-full" initial={taken && !reduce ? { opacity: 0, y: '45%' } : false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 0.1 + i * 0.12 }}>
+              <ProductArt product={b} level={0.7} wave ground={false} className="h-full w-auto text-ink" />
+            </motion.div>
           </div>
         ))}
 
         {/* copy above the surface */}
         <motion.div style={{ opacity: copyOpacity }} className="gutter absolute inset-x-0 top-0 pt-24 md:pt-28">
           <motion.p
-            initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: intro ? 1.6 : 0.6 }}
+            initial={reduce || taken ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: intro ? 1.6 : 0.6 }}
             className="max-w-[30ch] text-lg md:text-xl"
           >
             {line}
@@ -187,7 +179,7 @@ export default function HeroPour({ word, line, bottles, intro }) {
         {/* actions inside the liquid */}
         <motion.div style={{ opacity: copyOpacity }} className="gutter on-deep absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-6 pb-[max(28px,env(safe-area-inset-bottom,0px))] md:pb-12">
           <motion.div
-            initial={reduce ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: intro ? 2.4 : 1.3 }}
+            initial={reduce || (taken && elapsed > POUR.buttons) ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: POUR.buttons - elapsed }}
             className="flex flex-wrap items-center gap-3"
           >
             <Magnetic><Link to="/shop" className="ui inline-block rounded-sm bg-deep-accent px-6 py-4 text-sm text-deep">{t('home.shopAll')}</Link></Magnetic>

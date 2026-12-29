@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* Mona Sans cut down to the letters of "Essence" (2 KB, built into the page), so the name never waits for a font. */
+@font-face {
+  font-family: "Essence Word"; font-weight: 500; font-stretch: 75% 125%;
+  src: url("./shell/wordmark.woff2") format("woff2");
+}
+
 /* Tokens from docs/plan/DESIGN.md. Use these only; no raw hex in components. */
 @theme {
   --color-bg: #E4E9E4;
@@ -21,6 +27,7 @@
   --color-error: #A3322A;
 
   --font-sans: "Mona Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-word: "Essence Word", "Mona Sans", "Helvetica Neue", Arial, sans-serif;
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
 
   --text-xs: 13px;

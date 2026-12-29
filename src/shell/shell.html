@@ -1,0 +1,47 @@
+<!-- First screen, drawn before the app's script arrives. React replaces it. See docs/ARCHITECTURE.md -->
+<div id="shell" class="relative h-[100svh] overflow-hidden bg-bg">
+  <header class="gutter absolute inset-x-0 top-0 z-50 text-ink" style="padding-top:env(safe-area-inset-top,0px)">
+    <div class="flex h-16 items-center justify-between gap-6 md:h-20">
+      <a href="%BASE%" class="text-[26px] md:text-[30px]" aria-label="Essence">
+        <span class="inline-flex items-baseline gap-[0.08em] font-sans font-medium leading-none">
+          <span class="shell-mark">Essence</span>
+          <svg aria-hidden="true" viewBox="0 0 10 14" class="shell-drop h-[0.42em] w-auto fill-current text-accent"><path d="M5 0 C5 0 0 6.2 0 9 a5 5 0 0 0 10 0 C10 6.2 5 0 5 0 Z" /></svg>
+        </span>
+      </a>
+      <nav aria-label="Main" class="hidden items-center gap-8 md:flex">
+        <a href="%BASE%shop" data-tap='header a[href$="/shop"]' class="ui text-sm opacity-70">{{nav.shop}}</a>
+        <a href="%BASE%about" data-tap='header a[href$="/about"]' class="ui text-sm opacity-70">{{nav.about}}</a>
+        <span class="ui inline-flex items-center gap-1 text-xs">
+          <button type="button" lang="en" data-tap='header button[lang="en"]' class="shell-en rounded-sm px-2 py-1.5">EN</button>
+          <button type="button" lang="es" data-tap='header button[lang="es"]' class="shell-es rounded-sm px-2 py-1.5">ES</button>
+        </span>
+      </nav>
+      <div class="flex items-center gap-1">
+        <button type="button" data-tap="#bag-button" data-label="nav.bag" class="grid h-11 w-11 place-items-center rounded-full">%BAG%</button>
+        <button type="button" data-tap='[aria-controls="mobile-menu"]' data-label="nav.menu" class="grid h-11 w-11 place-items-center md:hidden">%MENU%</button>
+      </div>
+    </div>
+  </header>
+
+  <div data-hero>
+    <h1 class="sr-only">Essence</h1>
+    <svg aria-hidden="true" class="absolute inset-0 h-full w-full">
+      <defs>
+        <clipPath id="shell-clip"><path data-front /></clipPath>
+        <linearGradient id="shell-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="%DEEP_SURFACE%" /><stop offset="1" stop-color="%DEEP%" /></linearGradient>
+      </defs>
+      <g data-name fill="%INK%"><text text-anchor="middle" class="shell-word">Essence</text></g>
+      <path data-back fill="%DEEP_SURFACE%" opacity=".55" />
+      <path data-front fill="url(#shell-fill)" />
+      <g clip-path="url(#shell-clip)"><g data-name fill="%FIG%"><text text-anchor="middle" class="shell-word">Essence</text></g></g>
+    </svg>
+    <div class="gutter absolute inset-x-0 top-0 pt-24 md:pt-28"><p class="max-w-[30ch] text-lg md:text-xl">{{home.heroLine}}</p></div>
+    <div class="gutter on-deep absolute inset-x-0 bottom-0 pb-[max(28px,env(safe-area-inset-bottom,0px))] md:pb-12">
+      <div class="shell-buttons flex flex-wrap items-center gap-3">
+        <a href="%BASE%shop" data-tap='#main a[href$="/shop"]' class="ui inline-block rounded-sm bg-deep-accent px-6 py-4 text-sm text-deep">{{home.shopAll}}</a>
+        <a href="%BASE%#discovery" data-tap='#main a[href$="#discovery"]' class="ui inline-block rounded-sm border border-deep-ink/40 px-6 py-4 text-sm text-deep-ink">{{home.discoveryTitle}}</a>
+      </div>
+    </div>
+  </div>
+  <p data-other class="shell-loading gutter ui absolute inset-x-0 top-0 pt-28 text-lg text-muted">{{shell.loading}}</p>
+</div>

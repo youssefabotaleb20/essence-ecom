@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import './index.css';
 import './i18n';
 import App from './App.jsx';
+import { firstScreen } from './lib/firstScreen';
 
 // we scroll to the top on every route change ourselves
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -15,3 +16,5 @@ createRoot(document.getElementById('root')).render(
     </BrowserRouter>
   </StrictMode>,
 );
+
+firstScreen.handOver();

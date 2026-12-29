@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { PORTFOLIO_URL } from '../lib/links';
 import { ease } from '../lib/motion';
+import { firstScreen } from '../lib/firstScreen';
 import { useScrollLock } from '../lib/smoothScroll';
 import { useLang } from '../lib/useLang';
 
@@ -22,7 +23,9 @@ export default function PortfolioNotice({ intro }) {
   useEffect(() => {
     if (seen()) return;
     const onHome = window.location.pathname === import.meta.env.BASE_URL;
-    const id = setTimeout(() => setOpen(true), intro && onHome && !reduce ? 3200 : 900);
+    const pour = 3200 - firstScreen.since() * 1000; // the hero may already be part-way through
+    const soonest = firstScreen.tapped() || window.location.hash ? 2800 : 900; // let a tap or a jump down the page finish first
+    const id = setTimeout(() => setOpen(true), intro && onHome && !reduce ? Math.max(soonest, pour) : soonest);
     return () => clearTimeout(id);
   }, [intro, reduce]);
 
