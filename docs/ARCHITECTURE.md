@@ -34,7 +34,7 @@
 ## Loading order
 
 1. `index.html` arrives (about 20 KB compressed) with the CSS and the first screen inside it. On `/` the inline script fits the word, starts the pour and picks the language; other pages show the header and a loading line. Nothing else is needed for this.
-2. The fonts come from Google without holding anything up. The word "Essence" uses a 2 KB cut of Mona Sans that is built into the page.
+2. The fonts come from Google without holding anything up. The word "Essence" uses a 2.5 KB cut of Mona Sans (letters E, s, e, n, c) that is built into the page.
 3. The main script arrives and React replaces the first screen, continuing the pour from the same level. A button or link tapped before that is pressed again on the real page.
 4. Home's lower sections and the bag load next, then the other pages in the background.
 
